@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Registration Form</title>
+  <style>
+    :root{
+      --panel-bg: #6f4bd6;
+      --panel-border: #3b2aa0;
+      --accent: #2d1f84;
+      --input-bg: #ffffff;
+      --text: #fff;
+      --muted: rgba(255,255,255,0.9);
+    }
+
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:#fff;
+      display:flex;
+      justify-content:center;
+      padding:30px 10px;
+    }
+
+    .container{ width:820px; }
+
+    h1.title{
+      text-align:center;
+      color:var(--accent);
+      margin:0 0 12px;
+      font-size:34px;
+      text-decoration:underline;
+      font-weight:700;
+    }
+
+    .panel{
+      background:var(--panel-bg);
+      border:4px solid var(--panel-border);
+      padding:28px 30px;
+      color:var(--text);
+      box-sizing:border-box;
+    }
+
+    .form-row{
+      display:flex;
+      align-items:center;
+      margin-bottom:18px;
+    }
+
+    .form-row label{
+      width:170px;
+      font-weight:700;
+      font-size:14px;
+      letter-spacing:0.2px;
+    }
+
+    .form-row .field{ flex:1; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea{
+      width:100%;
+      padding:8px 10px;
+      border:1px solid rgba(0,0,0,0.2);
+      border-radius:2px;
+      background:var(--input-bg);
+      color:#000;
+      box-sizing:border-box;
+      font-size:14px;
+    }
+
+    textarea{ min-height:70px; resize:vertical; }
+
+    .hint{
+      font-size:12px;
+      margin-left:12px;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+
+    .gender-controls{ display:flex; gap:18px; align-items:center; color:var(--text); font-weight:600; }
+
+    .hobbies-list{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+
+    .qual-box{
+      margin-top:10px;
+      border:3px solid var(--panel-border);
+      padding:12px;
+      background:rgba(0,0,0,0.05);
+    }
+
+    .qual-table{
+      width:100%;
+      border-collapse:collapse;
+      background:var(--panel-bg);
+    }
+
+    .qual-table th,
+    .qual-table td{
+      border:1px solid var(--panel-border);
+      padding:6px;
+      text-align:left;
+      background:var(--input-bg);
+      color:#000;
+      font-size:13px;
+    }
+
+    .qual-table th{
+      background:var(--panel-border);
+      color:#fff;
+    }
+
+    .buttons{
+      text-align:center;
+      margin-top:20px;
+    }
+
+    button{
+      padding:8px 14px;
+      font-size:14px;
+      margin-right:10px;
+      border-radius:3px;
+      border:1px solid #555;
+      cursor:pointer;
+    }
+
+    button[type="submit"]{ background:#fff; }
+    button[type="reset"]{ background:#eee; }
+
+    @media (max-width:760px){
+      .container{ width:100%;}
+      .form-row{ flex-direction:column; align-items:flex-start;}
+      .form-row label{ width:100%; margin-bottom:6px;}
+      .hint{ margin-left:0; margin-top:6px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">STUDENT REGISTRATION FORM</h1>
+
+    <form class="panel">
+      <!-- FIRST NAME -->
+      <div class="form-row">
+        <label for="firstName">FIRST NAME</label>
+        <div class="field"><input id="firstName" name="firstName" type="text" maxlength="30" required></div>
+        <div class="hint">(max 30 characters a-z and A-Z)</div>
+      </div>
+
+      <!-- LAST NAME -->
+      <div class="form-row">
+        <label for="lastName">LAST NAME</label>
+        <div class="field"><input id="lastName" name="lastName" type="text" maxlength="30" required></div>
+        <div class="hint">(max 30 characters a-z and A-Z)</div>
+      </div>
+      <!-- DOB -->
+      <div class="form-row">
+        <label for="dob">DATE OF BIRTH</label>
+        <div class="field" style="display:flex;gap:8px;align-items:center;max-width:420px">
+          <select id="dobDay" name="dobDay" required>
+            <option value="">Day</option>
+            <option value="">1</option>
+            <option value="">2</option>
+            <option value="">3</option>
+            <option value="">4</option>
+            <option value="">5</option>
+            <option value="">6</option>
+            <option value="">7</option>
+            <option value="">8</option>
+            <option value="">9</option>
+            <option value="">10</option>
+            <option value="">11</option>
+            <option value="">12</option>
+            <option value="">13</option>
+            <option value="">14</option>
+            <option value="">15</option>
+            <option value="">16</option>
+            <option value="">17</option>
+            <option value="">18</option>
+            <option value="">19</option>
+            <option value="">20</option>
+            <option value="">21</option>
+            <option value="">22</option>
+            <option value="">23</option>
+            <option value="">24</option>
+            <option value="">25</option>
+            <option value="">26</option>
+            <option value="">27</option>
+            <option value="">28</option>
+            <option value="">29</option>
+            <option value="">30</option>
+            <option value="">31</option>
+    </select>
+            <script>/* placeholder - replaced by onload script */</script>
+          </select>
+          <select id="dobMonth" name="dobMonth" required>
+            <option value="">Month</option>
+            <option>January</option>
+            <option>February</option>
+            <option>March</option>
+            <option>April</option>
+            <option>May</option>
+            <option>June</option>
+            <option>July</option>
+            <option>August</option>
+            <option>September</option>
+            <option>October</option>
+            <option>November</option>
+            <option>December</option>
+          </select>
+          <select id="dobYear" name="dobYear" required>
+            <option value="">Year</option>
+             <option value="">2025</option>
+            <option value="">2024</option>
+            <option value="">2023</option>
+            <option value="">2022</option>
+            <option value="">2021</option>
+            <option value="">2020</option>
+            <option value="">2019</option>
+            <option value="">2018</option>
+            <option value="">2017</option>
+            <option value="">2016</option>
+            <option value="">2015</option>
+            <option value="">2014</option>
+            <option value="">2013</option>
+            <option value="">2012</option>
+            <option value="">2011</option>
+            <option value="">2010</option>
+            <option value="">2009</option>
+            <option value="">2008</option>
+            <option value="">2007</option>
+            <option value="">2006</option>
+            <option value="">2005</option>
+            <option value="">2004</option>
+            <option value="">2003</option>
+            <option value="">2002</option>
+          </select>
+        </div>
+      </div>
+      <!-- EMAIL -->
+      <div class="form-row">
+        <label for="email">EMAIL ID</label>
+        <div class="field"><input id="email" name="email" type="email" required></div>
+      </div>
+
+      <!-- MOBILE -->
+      <div class="form-row">
+        <label for="mobile">MOBILE NUMBER</label>
+        <div class="field" style="max-width:320px"><input id="mobile" name="mobile" type="text" maxlength="10" required></div>
+        <div class="hint">(11 digit number)</div>
+      </div>
+
+      <!-- GENDER -->
+      <div class="form-row">
+        <label>GENDER</label>
+        <div class="field gender-controls">
+          Male<label><input type="radio" name="gender" value="Male" required></label>
+          Female<label><input type="radio" name="gender" value="Female"></label>
+        </div>
+      </div>
+
+      <!-- ADDRESS -->
+      <div class="form-row">
+        <label for="address">ADDRESS</label>
+        <div class="field"><textarea id="address" name="address" maxlength="300"></textarea></div>
+      </div>
+
+      <!-- CITY -->
+      <div class="form-row">
+        <label for="city">CITY</label>
+        <div class="field" style="max-width:380px"><input id="city" name="city" type="text" maxlength="30"></div>
+        <div class="hint">(max 30 characters a-z and A-Z)</div>
+      </div>
+
+      <!-- PIN -->
+      <div class="form-row">
+        <label for="pincode">PIN CODE</label>
+        <div class="field" style="max-width:220px"><input id="pincode" name="pincode" type="text" maxlength="6"></div>
+        <div class="hint">(6 digit number)</div>
+      </div>
+
+      <!-- STATE -->
+      <div class="form-row">
+        <label for="state">STATE</label>
+        <div class="field" style="max-width:380px"><input id="state" name="state" type="text" maxlength="30"></div>
+        <div class="hint">(max 30 characters a-z and A-Z)</div>
+      </div>
+
+      <!-- COUNTRY -->
+      <div class="form-row">
+        <label for="country">COUNTRY</label>
+        <div class="field" style="max-width:260px"><input id="country" name="country" type="text" maxlength="30"></div>
+      </div>
+
+      <!-- HOBBIES -->
+      <div class="form-row">
+        <label>HOBBIES</label>
+        <div class="field">
+          <div class="hobbies-list">
+          <label><input type="checkbox" name="hobbies" value="Drawing">Drawing</label>
+          <label><input type="checkbox" name="hobbies" value="Singing">Singing</label>
+          <label><input type="checkbox" name="hobbies" value="Dancing">Dancing</label>
+          <label><input type="checkbox" name="hobbies" value="Sketching">Sketching</label>
+            <label>Others <input type="text" name="hobbyOther" style="width:160px; margin-left:6px; padding:6px;"></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUALIFICATION -->
+      <div class="form-row" style="align-items:flex-start;">
+        <label>QUALIFICATION</label>
+        <div class="field">
+          <div class="qual-box">
+            <table class="qual-table">
+              <thead>
+                <tr>
+                  <th>Sl.No.</th><th>Examination</th><th>Board</th><th>Percentage</th><th>Year of Passing</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>Class X</td><td><input type="text" maxlength="10"></td><td><input type="text" maxlength="6"></td><td><input type="text" maxlength="4"></td></tr>
+                <tr><td>2</td><td>Class XII</td><td><input type="text" maxlength="10"></td><td><input type="text" maxlength="6"></td><td><input type="text" maxlength="4"></td></tr>
+                <tr><td>3</td><td>Graduation</td><td><input type="text" maxlength="10"></td><td><input type="text" maxlength="6"></td><td><input type="text" maxlength="4"></td></tr>
+                <tr><td>4</td><td>Masters</td><td><input type="text" maxlength="10"></td><td><input type="text" maxlength="6"></td><td><input type="text" maxlength="4"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSES -->
+      <div class="form-row">
+        <label>COURSES APPLIED FOR</label>
+        <div class="field">
+          BCA<label><input type="radio" name="course" value="BCA" required></label>
+          B.Com<label><input type="radio" name="course" value="B.Com"></label>
+          B.Sc<label><input type="radio" name="course" value="B.Sc"></label>
+          B.A<label><input type="radio" name="course" value="B.A"></label>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
